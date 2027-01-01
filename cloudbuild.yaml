@@ -1,3 +1,7 @@
+# Triggers: tpl-pr and tpl-master in us-central1.
+#
+# No build pushes an image. The Dockerfile runs the tests, so building the image is the whole check.
+
 steps:
   - id: build-and-test-container
     name: gcr.io/cloud-builders/docker
@@ -13,3 +17,7 @@ steps:
           .
 
 timeout: 1200s
+
+options:
+  # The pr-build service account cannot write to the default logs bucket.
+  logging: CLOUD_LOGGING_ONLY
